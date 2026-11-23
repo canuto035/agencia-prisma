@@ -54,6 +54,12 @@ Registre o bloqueio, preserve o trabalho e continue texto ou revisão independen
 
 Fonte: [changelog oficial das APIs do Canva](https://www.canva.dev/docs/apps/rest-apis/changelog/). Essas regras de API não comprovam que todas as capacidades estejam expostas no conector; prevalece o contrato atual da ferramenta usada.
 
+### Repetição de transformação e aposentadoria de modelo
+
+Conferido em 23/11/2026: a [transformação de imagem](https://www.canva.dev/docs/apps/rest-apis/reference/image-transformations/create-image-transformation-job/) aceita `idempotency_key` opcional em formato UUID. Quando a ferramenta expuser esse campo, crie e registre uma chave por transformação lógica antes da submissão, junto do ativo e dos parâmetros. Em repetição após resposta perdida, reutilize a mesma chave e os mesmos parâmetros; o serviço retorna o job original por até 24 horas após sua criação, mesmo se os outros parâmetros forem diferentes. Por isso, uma transformação realmente nova precisa de outra chave. Depois dessa janela, ou sem suporte ao campo, confira o resultado existente antes de reenviar; não presuma proteção contra duplicação nem crie outro job enquanto o primeiro permanecer incerto. Não envie esse campo a ferramentas que não o aceitem.
+
+Na [geração de imagem](https://www.canva.dev/docs/apps/rest-apis/reference/generations/create-image-generation-job/), registre `model_expiry.expires_at` quando retornado, em segundos Unix, para planejar lotes e retomadas. O aviso não significa falha do job atual; confira seu estado. `model_retired` exige outro modelo, não novas tentativas iguais. Se a identidade ou a direção aprovada depender do modelo fixado, valide uma amostra do substituto dentro do orçamento antes de ampliar. Use seleção automática apenas quando compatível com o pedido e a ferramenta; não altere silenciosamente uma exigência explícita do cliente.
+
 ## Resolução da saída
 
 Desde 04/11/2026, transformações de imagem bem-sucedidas podem retornar `url` opcional para a resolução completa. Quando exposta, use essa saída para conferir e entregar o resultado; uma miniatura não comprova resolução final. Sem esse campo, siga o recurso disponível, sem inventar endereço nem gerar outra imagem só para obter o arquivo.
