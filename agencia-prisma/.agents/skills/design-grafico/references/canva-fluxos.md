@@ -36,6 +36,12 @@ Essas são rotas, não etapas obrigatórias em toda peça. Se uma skill ou ferra
 
 Para logo novo ou redesenho pedido no Canva, leia também [logos e aplicações](logos-e-aplicacoes.md). Um link de design ou PNG não é automaticamente um arquivo mestre vetorial; confira os formatos de exportação realmente disponíveis antes de prometer o kit de marca final.
 
+## Edição de imagem com referências
+
+Conferido em 30/11/2026 na [API de geração de imagem](https://www.canva.dev/docs/apps/rest-apis/reference/generations/create-image-generation-job/): quando a via Canva escolhida expuser `images`, o modelo `craft_v1_2k` edita a primeira imagem e usa as demais como referências. Confirme essa ordem antes de enviar; identifique no prompt a função de cada referência e o que deve permanecer fiel ao original, respeitando o contrato de texto da ferramenta. Sem suporte a esses campos, não alegue edição condicionada a referências.
+
+Use ativos de imagem já disponíveis na conta correta ou URLs públicas autorizadas; não torne fotos privadas públicas para viabilizar a entrada. O upload precisa estar concluído. Cada imagem após a primeira acrescenta consumo de créditos: selecione somente referências úteis e confira o orçamento antes da amostra. Defina `aspect_ratio` quando o formato importar e confira as dimensões retornadas. Com `imagens-marketing`, compare rosto, produto, rótulo, logo e cores com o original; gerar com referência não comprova fidelidade nem cria um layout editável. Preserve a versão aprovada e valide a amostra antes do lote.
+
 ## Contratos atuais de geração e recuperação
 
 Confira a descrição da ferramenta em cada sessão. Na revisão de 02/11/2026:
